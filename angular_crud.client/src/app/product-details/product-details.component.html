@@ -1,0 +1,20 @@
+<div *ngIf="loading">Loading product...</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<div *ngIf="!loading && product.id" class="product-card">
+  <h2>{{ product.name }}</h2>
+  <p><strong>Price:</strong> ${{ product.price }}</p>
+  <p><strong>Status:</strong> {{ product.isAvailable ? 'Available' : 'Not Available' }}</p>
+  <p><strong>Delivery:</strong> {{ product.delivery ? product.delivery : 'N/A' }}</p>
+
+  <div *ngIf="product.details.length > 0">
+    <p><strong>Details:</strong></p>
+    <ul>
+      <li *ngFor="let detail of product.details">{{ detail.name }}</li>
+    </ul>
+  </div>
+</div>
+
+<div *ngIf="!loading && !product.id">
+  Product not found.
+</div>

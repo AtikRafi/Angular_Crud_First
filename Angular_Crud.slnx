@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="angular_crud.client/angular_crud.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="Angular_Crud.Server/Angular_Crud.Server.csproj" />
+</Solution>

@@ -1,0 +1,39 @@
+<h2>Edit Product</h2>
+
+
+<div *ngIf="loading">Loading product...</div>
+
+
+<div *ngIf="error" style="color:red">{{ error }}</div>
+
+<form *ngIf="!loading && product" (ngSubmit)="updateProduct()" #editForm="ngForm">
+
+  <label>Name:</label>
+  <input type="text" required [(ngModel)]="product.name" name="name" />
+
+  <label>Price:</label>
+  <input type="number" required [(ngModel)]="product.price" name="price" />
+
+  <label>Status:</label>
+  <select [(ngModel)]="product.isAvailable" name="isAvailable">
+    <option [value]="true">Available</option>
+    <option [value]="false">Not Available</option>
+  </select>
+
+  <label>Delivery:</label>
+  <input type="date" [(ngModel)]="product.delivery" name="delivery" />
+
+  <h3>Details</h3>
+  <div *ngFor="let detail of product.details; let i = index">
+    <input type="text" required [(ngModel)]="detail.name" [name]="'detail' + i" placeholder="Detail Name" />
+    <button type="button" (click)="removeDetail(i)">Remove</button>
+  </div>
+  <button type="button" (click)="addDetail()">Add Detail</button>
+
+  <hr />
+
+  <button type="submit" [disabled]="editForm.invalid">Update Product</button>
+  <button type="button" [routerLink]="['/']">Back to List</button>
+
+  <div *ngIf="success" style="color:green">{{ success }}</div>
+</form>

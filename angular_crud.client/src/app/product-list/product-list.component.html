@@ -1,0 +1,39 @@
+<div style="margin-bottom:10px;">
+  <button [routerLink]="['/create']">Create New Product</button>
+</div>
+
+<div *ngIf="loading">Loading products...</div>
+<div *ngIf="error">{{ error }}</div>
+
+<table *ngIf="!loading && products.length" border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Status</th>
+      <th>Delivery</th>
+      <th>Details</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let product of products">
+      <td>{{ product.name }}</td>
+      <td>${{ product.price }}</td>
+      <td>{{ product.isAvailable ? 'Available' : 'Not Available' }}</td>
+      <td>{{ product.delivery || 'N/A' }}</td>
+      <td>
+        <ul>
+          <li *ngFor="let detail of product.details">{{ detail.name }}</li>
+        </ul>
+      </td>
+      <td>
+        <a [routerLink]="['/product', product.id]">View</a> |
+        <a [routerLink]="['/edit', product.id]">Edit</a> |
+        <button (click)="deleteProduct(product.id)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!loading && !products.length">No products found.</div>

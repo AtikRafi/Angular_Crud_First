@@ -1,0 +1,21 @@
+.product-card {
+  border: 1px solid #ccc;
+  padding: 16px;
+  border-radius: 8px;
+  max-width: 500px;
+  margin: 20px auto;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.product-card h2 {
+  margin-top: 0;
+}
+
+.product-card p {
+  margin: 6px 0;
+}
+
+.product-card ul {
+  padding-left: 20px;
+  margin: 0;
+}
